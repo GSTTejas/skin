@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block body %}
+  
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+      <div class="container-fluid p-0">
+        <div class="hero-wrapper">
+          <div class="hero-image">
+            <!-- Change image path to a skin disease/AI scan related image -->
+            <img src="static/assets/img/health/hospital.png" alt="Skin Disease Detection" class="img-fluid">
+          </div>
+
+          <div class="hero-content">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-7 col-md-10" data-aos="fade-right" data-aos-delay="100">
+                  <div class="content-box">
+                    <span class="badge-accent" data-aos="fade-up" data-aos-delay="150">AI-Powered Skin Analysis</span>
+                    <h1 data-aos="fade-up" data-aos-delay="200">Early Detection of Skin Problems with Smart Technology</h1>
+                    <p data-aos="fade-up" data-aos-delay="250">
+                      Our intelligent system uses advanced AI to analyze skin images for patches, rashes, or unusual spots.  
+                      It helps in identifying potential skin conditions at an early stage and provides useful insights.
+                    </p>
+
+                    <!-- Removed CTA buttons for Home Page -->
+                    
+                    <div class="info-badges" data-aos="fade-up" data-aos-delay="350">
+                      <div class="badge-item">
+                        <i class="bi bi-clock-fill"></i>
+                        <div class="badge-content">
+                          <span>Available Hours</span>
+                          <strong>Mon-Sun: 9AM - 9PM</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="features-wrapper">
+                <div class="row gy-4">
+
+                  <div class="col-lg-4">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="450">
+                      <div class="feature-icon">
+                        <i class="bi bi-cpu-fill"></i>
+                      </div>
+                      <div class="feature-text">
+                        <h3>AI Skin Scan</h3>
+                        <p>Advanced deep learning models analyze skin images to detect common skin diseases with accuracy.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                      <div class="feature-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                      </div>
+                      <div class="feature-text">
+                        <h3>Dermatologist Support</h3>
+                        <p>Access expert dermatologist opinions and professional guidance for reliable healthcare support.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="550">
+                      <div class="feature-icon">
+                        <i class="bi bi-file-earmark-check-fill"></i>
+                      </div>
+                      <div class="feature-text">
+                        <h3>Detailed Reports</h3>
+                        <p>Receive insights about potential skin issues, possible causes, and suggested medical actions.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating Chatbot Button -->
+<div id="chatbot-container">
+  <button id="chatbot-toggle" title="Chat with AI">💬</button>
+
+  <div id="chatbot-box" style="display:none;">
+    <div id="chatbot-header">
+      <span>AI Chatbot</span>
+      <button id="chatbot-close">✖</button>
+    </div>
+    <div id="chatbot-messages"></div>
+    <div id="chatbot-input">
+      <input type="text" id="user-message" placeholder="Type your message...">
+      <button id="send-message">Send</button>
+    </div>
+  </div>
+</div>
+
+    </section><!-- /Hero Section -->
+
+
+<style>
+#chatbot-container {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  z-index: 9999;
+}
+
+#chatbot-toggle {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+#chatbot-box {
+  width: 300px;
+  height: 400px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#chatbot-header {
+  background-color: #007bff;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background-color: #090808ff;
+}
+
+#chatbot-input {
+  display: flex;
+  padding: 5px;
+  border-top: 1px solid #ccc;
+}
+
+#chatbot-input input {
+  flex: 1;
+  padding: 5px;
+}
+
+#chatbot-input button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const chatbotToggle = document.getElementById("chatbot-toggle");
+  const chatbotBox = document.getElementById("chatbot-box");
+  const chatbotClose = document.getElementById("chatbot-close");
+  const sendBtn = document.getElementById("send-message");
+  const userInput = document.getElementById("user-message");
+  const messagesDiv = document.getElementById("chatbot-messages");
+
+  // Toggle chatbot
+  chatbotToggle.addEventListener("click", () => {
+    chatbotBox.style.display = "flex";
+  });
+
+  chatbotClose.addEventListener("click", () => {
+    chatbotBox.style.display = "none";
+  });
+
+  // Function to append messages
+  function addMessage(sender, text) {
+    const msg = document.createElement("div");
+    msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    messagesDiv.appendChild(msg);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  // Send message
+  sendBtn.addEventListener("click", sendMessage);
+  userInput.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  function sendMessage() {
+    const message = userInput.value.trim();
+    if (!message) return;
+
+    addMessage("You", message);
+    userInput.value = "";
+
+    fetch("/chatbot_api/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: message })
+    })
+      .then(res => res.json())
+      .then(data => {
+        addMessage("AI", data.reply);
+      })
+      .catch(err => {
+        addMessage("AI", "Error: " + err);
+      });
+  }
+});
+</script>
+
+{% endblock body %}

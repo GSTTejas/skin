@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block body %}
+
+
+<!-- Find A Doctor Section -->
+    <section id="find-a-doctor" class="find-a-doctor section">
+
+      <!-- Section Title -->
+      <div class="container section-title mt-5" data-aos="fade-up">
+        <h2>Pateint Informations</h2>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-12">
+            <div class="search-container">
+              <form class="search-form" action="forms/doctor-search.php" method="get">
+                <div class="row g-3">
+                    <h4 style="text-transform: uppercase;">Patient Info : </h4>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="patient_fname" placeholder="Patient First Name">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="patient_lname" placeholder="Patient Last Name">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="patient_age" placeholder="Patient Age">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="patient_mob_no" placeholder="Patient Mobile Number">
+                  </div>
+                </div>
+                <div class="row g-3 mt-3">
+                    <h4 style="text-transform: uppercase;">Disease : </h4>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="disease" placeholder="Disease">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control" name="doctor" placeholder="Doctor">
+                  </div>
+                </div>
+                <div class="row g-3 mt-3">
+                    <h4 style="text-transform: uppercase;">Precautions : </h4>
+                  <div class="col-12">
+                    <ul class="service-features">
+                  <li>Advanced Heart Surgery</li>
+                  <li>24/7 Emergency Care</li>
+                  <li>Preventive Screenings</li>
+                </ul>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Find A Doctor Section -->
+  
+{% endblock body %}

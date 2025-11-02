@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block body %}
+<section class="featured-services section light-background mt-5">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>Choose Scan Type</h2>
+    <p>Select whether you want to proceed with MRI or Non-MRI analysis</p>
+  </div>
+
+  <div class="container d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="row gy-4 text-center">
+
+      <!-- MRI Card -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100 hover-card" style="cursor: pointer;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="fas fa-brain fa-3x text-primary"></i>
+            </div>
+            <h3 class="card-title">MRI Scan</h3>
+            <p class="card-text">Proceed with MRI image analysis for detailed medical detection.</p>
+            <a href="{% url 'mri' %}" class="btn btn-primary mt-2">
+              Go to MRI <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-MRI Card -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100 hover-card" style="cursor: pointer;">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="fas fa-image fa-3x text-success"></i>
+            </div>
+            <h3 class="card-title">Non-MRI Scan</h3>
+            <p class="card-text">Upload or capture non-MRI images for skin disease detection.</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-success mt-2">
+              Go to Non-MRI <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+</style>
+{% endblock body %}

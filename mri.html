@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block body %}
+<section id="featured-services" class="featured-services section light-background mt-5">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Skin Disease Detection</h2>
+    <p>Upload an image or capture one with your camera for analysis</p>
+  </div><!-- End Section Title -->
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+
+      <!-- Upload + Camera Card -->
+      <div class="col-lg-8 mx-auto" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card text-center p-4">
+          <div class="service-icon mb-3">
+            <i class="fas fa-camera"></i>
+          </div>
+          <div class="service-content">
+            <h3>Upload / Capture Image</h3>
+            <p>Upload from device or capture using camera.</p>
+
+            <!-- Upload Form -->
+            <form method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input type="file" name="image" accept="image/*" class="form-control mb-3">
+              <button type="submit" class="btn" style="background-color: #049ebb; color: white;">
+                Upload <i class="fas fa-arrow-right"></i>
+              </button>
+            </form>
+
+            <hr>
+
+            <!-- Camera Section -->
+            <div id="camera-section" class="mt-3">
+              <video id="camera" autoplay playsinline class="w-100 rounded mb-3"
+                style="max-height: 100px; object-fit: cover;"></video>
+              <canvas id="canvas" class="d-none"></canvas>
+
+              <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="image_data" id="image_data">
+
+                <button type="button" id="openCamera" class="btn mb-2" style="background-color: #049ebb; color: #fff;">
+                  Open Camera <i class="fas fa-camera"></i>
+                </button>
+                <button type="button" id="captureBtn" class="btn btn-warning mb-2 d-none">
+                  Capture <i class="fas fa-dot-circle"></i>
+                </button>
+                <button type="submit" class="btn btn-primary d-none" id="submitBtn">
+                  Submit <i class="fas fa-arrow-right"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Upload + Camera Card -->
+
+    </div>
+  </div>
+</section>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} mt-3" role="alert">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<script>
+  const video = document.getElementById("camera");
+  const canvas = document.getElementById("canvas");
+  const imageDataInput = document.getElementById("image_data");
+  const openCameraBtn = document.getElementById("openCamera");
+  const captureBtn = document.getElementById("captureBtn");
+  const submitBtn = document.getElementById("submitBtn");
+
+  let stream;
+
+  // Open camera
+  openCameraBtn.addEventListener("click", async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      video.srcObject = stream;
+      captureBtn.classList.remove("d-none");
+    } catch (err) {
+      alert("Camera not accessible: " + err);
+    }
+  });
+
+  // Capture image
+  captureBtn.addEventListener("click", () => {
+    const ctx = canvas.getContext("2d");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    // Save image as Base64
+    imageDataInput.value = canvas.toDataURL("image/png");
+
+    submitBtn.classList.remove("d-none");
+    alert("Image captured! Click Submit to upload.");
+  });
+</script>
+{% endblock body %}
